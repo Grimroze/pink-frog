@@ -1,0 +1,180 @@
+/* ---- DepthCarousel.css (Original Minimal Dots Edition) ---- */
+.depth-carousel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: var(--dc-perspective, 1400px);
+  perspective-origin: 50% 50%;
+  touch-action: pan-y;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  contain: layout paint;
+}
+
+.depth-carousel:active {
+  cursor: grabbing;
+}
+
+.depth-carousel:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.depth-carousel__stage {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.depth-carousel__card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: center center;
+  overflow: hidden;
+  cursor: pointer;
+  pointer-events: auto;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translate3d(-50%, -50%, 0);
+  transition: border-color 0.2s ease;
+}
+
+/* --- Midnight Slate & Champagne Brass Theme --- */
+.depth-carousel--dark .depth-carousel__card {
+  background: #1B1E23;
+  border: 1px solid #2A2E37;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 24px 50px -12px rgba(0, 0, 0, 0.88),
+    0 8px 18px -4px rgba(0, 0, 0, 0.72);
+}
+
+.depth-carousel--dark .depth-carousel__card--active {
+  border-color: rgba(207, 168, 97, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(207, 168, 97, 0.12),
+    0 30px 64px -12px rgba(0, 0, 0, 0.92),
+    0 0 32px -10px rgba(207, 168, 97, 0.16);
+}
+
+/* --- Light Theme: World-Class Swiss / Gallery Minimalist --- */
+.depth-carousel--light .depth-carousel__card {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.09);
+  box-shadow:
+    0 24px 48px -12px rgba(0, 0, 0, 0.08),
+    0 6px 16px -4px rgba(0, 0, 0, 0.04);
+}
+
+.depth-carousel--light .depth-carousel__card--active {
+  border-color: rgba(0, 0, 0, 0.25);
+}
+
+/* --- Paprika Red Canvas & High-Contrast Chalk Stone Cards --- */
+.depth-carousel--paprika .depth-carousel__card {
+  background: #fcfbf7;
+  color: #191512;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 24px 50px -12px rgba(45, 8, 4, 0.55),
+    0 4px 14px rgba(0, 0, 0, 0.16);
+}
+
+.depth-carousel--paprika .depth-carousel__card--active {
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    0 32px 70px -14px rgba(40, 6, 3, 0.7),
+    0 6px 20px rgba(0, 0, 0, 0.22);
+}
+
+.depth-carousel__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.depth-carousel__tint {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+/* --- Original Minimal Dots Capsule Indicator --- */
+.depth-carousel__dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  pointer-events: auto;
+}
+
+.depth-carousel--dark .depth-carousel__dots {
+  background: rgba(27, 30, 35, 0.85);
+  border: 1px solid #2D323B;
+}
+
+.depth-carousel--light .depth-carousel__dots {
+  background: rgba(240, 240, 243, 0.8);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.depth-carousel__dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    width 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.depth-carousel--dark .depth-carousel__dot {
+  background: rgba(237, 231, 221, 0.22);
+}
+
+.depth-carousel--dark .depth-carousel__dot.is-active {
+  width: 20px;
+  background: #CFA861;
+}
+
+.depth-carousel--light .depth-carousel__dot {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.depth-carousel--light .depth-carousel__dot.is-active {
+  width: 20px;
+  background: #09090b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .depth-carousel__card {
+    will-change: auto;
+  }
+  .depth-carousel__dot {
+    transition: none;
+  }
+}

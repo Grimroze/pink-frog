@@ -1,0 +1,132 @@
+/* ---- TimelineScrubber.css (Minimal Architectural Scrubber) ---- */
+.timeline-scrubber {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 340px;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: monospace;
+}
+
+.timeline-scrubber__label {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
+  min-width: 26px;
+  transition: color 0.2s ease;
+}
+
+.timeline-scrubber--dark .timeline-scrubber__label {
+  color: #71717a;
+}
+
+.timeline-scrubber--dark .timeline-scrubber__label--start {
+  color: #e4e4e7;
+  font-weight: 600;
+}
+
+.timeline-scrubber--light .timeline-scrubber__label {
+  color: #a1a1aa;
+}
+
+.timeline-scrubber--light .timeline-scrubber__label--start {
+  color: #18181b;
+  font-weight: 600;
+}
+
+.timeline-scrubber__track {
+  position: relative;
+  flex: 1;
+  height: 36px; /* Generous touch target */
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.timeline-scrubber__rail {
+  position: relative;
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  transition: background-color 0.2s ease;
+}
+
+.timeline-scrubber--dark .timeline-scrubber__rail {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.timeline-scrubber--light .timeline-scrubber__rail {
+  background: rgba(0, 0, 0, 0.09);
+}
+
+.timeline-scrubber__tick {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 1.5px;
+  height: 7px;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.timeline-scrubber--dark .timeline-scrubber__tick {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.timeline-scrubber--light .timeline-scrubber__tick {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.timeline-scrubber__fill {
+  position: absolute;
+  left: 0;
+  height: 3px;
+  border-radius: 999px;
+  pointer-events: none;
+  transition: width 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.timeline-scrubber--dark .timeline-scrubber__fill {
+  background: #ffffff;
+}
+
+.timeline-scrubber--light .timeline-scrubber__fill {
+  background: #09090b;
+}
+
+.timeline-scrubber__thumb {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  pointer-events: none;
+  transition: left 0.15s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s ease;
+}
+
+.timeline-scrubber--dark .timeline-scrubber__thumb {
+  background: #ffffff;
+  border: 2px solid #000000;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+.timeline-scrubber--light .timeline-scrubber__thumb {
+  background: #09090b;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.timeline-scrubber__track:active .timeline-scrubber__thumb,
+.timeline-scrubber__thumb.is-hovered {
+  transform: translate(-50%, -50%) scale(1.3);
+}
+
+.timeline-scrubber__track:active .timeline-scrubber__fill,
+.timeline-scrubber__track:active .timeline-scrubber__thumb {
+  transition: none; /* Instant feedback during active drag */
+}

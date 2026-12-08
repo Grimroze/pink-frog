@@ -1,0 +1,165 @@
+/* ---- ModernScrubber.css (Ultra-Sleek Tactile Instrument Gauge) ---- */
+.modern-scrubber {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 320px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.modern-scrubber__btn {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.modern-scrubber--dark .modern-scrubber__btn {
+  background: #1B1E23;
+  border: 1px solid #2D323B;
+  color: #9B958C;
+}
+
+.modern-scrubber--dark .modern-scrubber__btn:hover {
+  background: #252931;
+  color: #EDE7DD;
+  border-color: #CFA861;
+}
+
+.modern-scrubber--light .modern-scrubber__btn {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  color: #71717a;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.modern-scrubber--light .modern-scrubber__btn:hover {
+  background: #f4f4f5;
+  color: #09090b;
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+.modern-scrubber__btn:active {
+  transform: scale(0.92);
+}
+
+/* Center Interactive Capsule */
+.modern-scrubber__capsule {
+  position: relative;
+  flex: 1;
+  height: 36px;
+  border-radius: 999px;
+  cursor: pointer;
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.modern-scrubber--dark .modern-scrubber__capsule {
+  background: #1B1E23;
+  border: 1px solid #2D323B;
+}
+
+.modern-scrubber--dark .modern-scrubber__capsule:hover,
+.modern-scrubber--dark .modern-scrubber__capsule.is-scrubbing {
+  border-color: #CFA861;
+  background: #22262D;
+}
+
+.modern-scrubber--light .modern-scrubber__capsule {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.modern-scrubber--light .modern-scrubber__capsule:hover,
+.modern-scrubber--light .modern-scrubber__capsule.is-scrubbing {
+  border-color: rgba(0, 0, 0, 0.2);
+  background: #fbfbfb;
+}
+
+/* Precision Tick Array */
+.modern-scrubber__ticks {
+  position: absolute;
+  inset: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.modern-scrubber__tick {
+  width: 1.5px;
+  height: 6px;
+  border-radius: 999px;
+  transition: height 0.15s ease, background-color 0.15s ease;
+}
+
+.modern-scrubber__tick.is-major {
+  height: 11px;
+}
+
+.modern-scrubber--dark .modern-scrubber__tick {
+  background: rgba(237, 231, 221, 0.16);
+}
+
+.modern-scrubber--dark .modern-scrubber__tick.is-filled {
+  background: #CFA861;
+}
+
+.modern-scrubber--light .modern-scrubber__tick {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.modern-scrubber--light .modern-scrubber__tick.is-filled {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+/* Dynamic Floating Indicator Pill */
+.modern-scrubber__indicator {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition: left 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modern-scrubber__capsule.is-scrubbing .modern-scrubber__indicator {
+  transition: none;
+}
+
+.modern-scrubber__pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-family: monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.modern-scrubber--dark .modern-scrubber__pill {
+  background: #CFA861;
+  color: #131518;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+
+.modern-scrubber--light .modern-scrubber__pill {
+  background: #09090b;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
